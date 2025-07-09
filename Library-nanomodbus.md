@@ -3,26 +3,28 @@ NanoMODBUS is a small C library that implements the Modbus protocol. It is espec
 
 You can see source on this page [nanomodbus](https://github.com/debevv/nanoMODBUS)
 ## Configure 
-You should add the following in mods.conf:
+You should add the following in mods.conf if you want to use it on Embox:
 
 `include third_party.lib.nanomodbus`
 
 ## Demo project on Nucleo-F429zi 
 
-For demonstration of nanomodbus library operation the board will be used Nucleo-F429zi. 
 
-As an example the [codes](https://github.com/debevv/nanoMODBUS/tree/master/examples/linux) presented in the library was used . First of all, a server was develop it can switch the leds on the board itself (in our case, 3).
+The board Nucleo-F429zi was used for demonstration of nanomodbus library operation.
+
+The [code](https://github.com/debevv/nanoMODBUS/tree/master/examples/linux), presented in the library was used as an example.
+First of all, a server was developed. It can switch the leds on the board itself (in our case, 3).
 
 The server listens for Modbus requests on port 502 and allows clients to read and write the state of the LEDs using Modbus coil operations.
 
 
-### Configure 
+### Build 
 
 `make confload-project/nanomodbus/nucleo_f429zi_demo && make`
 
 ### Nanomodbus on Nucleo-F429zi
 
-After loading the config on nucleo_f429zi we can see that _nanomodbus_server_ was started: 
+After loading Embox on nucleo_f429zi we can see that _nanomodbus_server_ was started: 
 ```console
 Started shell [tish] on device [diag]
 loading start script:
@@ -47,10 +49,12 @@ embox>
 ```
 ### TCP Client
 First of all, we need clone and make the library on the host.
-`git clone https://github.com/debevv/nanoMODBUS nanomodebus`
-`cd nanomodebus `
 
-For client was create the following code :
+`git clone https://github.com/debevv/nanoMODBUS nanomodbus`
+
+`cd nanomodbus `
+
+Code for client :
 
 ```
 #include <stdio.h>
@@ -163,7 +167,7 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-Build client:
+### Build client
 `gcc client_stm32.c nanomodbus.c -o client -I examples/linux/platform.h`
 
 `./client 192.168.2.128 502`
@@ -196,12 +200,11 @@ Usage: [Led number 0-2] [instruction 1-5]
 Evalable instructions:
 1. Turn ON light (coil 0)
 2. Turn OFF light (coil 0)
-3. Read light status (coil 0)
 Choice:
 ```
 
 Now you can ON/OFF leds. 
-For example, if you want turn on first led write _0 1_
+For example, if you want turn on first led write _0 1_, where 0 - led number, 1 - turn On instruction.
 
 [![Watch the video]()](https://drive.google.com/file/d/1MrUl7Xo7Mu_LhbN0Ty4Z614QkL7n5Kbf/view?usp=sharing)
 
