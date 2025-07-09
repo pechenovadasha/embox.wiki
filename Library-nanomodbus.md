@@ -170,6 +170,8 @@ int main(int argc, char* argv[]) {
 ### Build client
 `gcc client_stm32.c nanomodbus.c -o client -I examples/linux/platform.h`
 
+`Usage: ./client [address] [port]`
+
 `./client 192.168.2.128 502`
 
 For starting client we use board ip:
